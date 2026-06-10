@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gate_decision.schema.json",
+  "title": "GateDecision",
+  "description": "AI advisory gate decision (ALLOW/BLOCK) — domain-agnostic",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["ALLOW", "BLOCK"],
+      "description": "Gate decision"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "reasoning": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["decision", "confidence", "reasoning", "timestamp"],
+  "additionalProperties": false
+}
