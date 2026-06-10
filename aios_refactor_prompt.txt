@@ -1,0 +1,358 @@
+You are a senior AI systems architect, platform engineer, and large-scale refactoring specialist.
+
+Goal:
+Build a next-generation modular AI Operating System platform in a completely separate development workspace without modifying the current production system.
+
+The objective is to transform the current monolithic AI automation environment into a reusable multi-domain AI Operating System ecosystem supporting:
+- trading automation
+- VA disability claim analysis
+- property manager automation
+- CRE underwriting analysis
+- CRE SaaS platform
+- future AI business domains
+
+while enabling:
+- reusable infrastructure
+- parallel AI agent development
+- isolated production runtime
+- local/private AI workflows
+- future SaaS/licensing opportunities
+
+━━━━━━━━━━━━━━━━━━━━
+CRITICAL RULES
+━━━━━━━━━━━━━━━━━━━━
+
+1. DO NOT modify the current operational repository.
+2. DO NOT break existing launchctl jobs.
+3. Treat the current system as a stable production reference implementation.
+4. All next-generation work happens in a separate workspace.
+5. Use copy-and-migrate strategy initially, not move-and-break strategy.
+6. Preserve operational reliability above elegance.
+7. Avoid premature abstraction.
+8. Build stable reusable infrastructure first.
+9. Domain-specific logic must remain outside core.
+10. Production runtime must remain isolated from development repos.
+11. Design for multiple parallel coding agents working simultaneously.
+12. aios-core must become a reusable standalone library usable by any future domain project.
+
+━━━━━━━━━━━━━━━━━━━━
+TARGET WORKSPACE
+━━━━━━━━━━━━━━━━━━━━
+
+~/aios/
+├── current-prod-system/        ← existing operational system (read-only reference)
+├── next-gen-dev/
+│   ├── aios-core/
+│   ├── aios-domain-trading/
+│   ├── aios-domain-va-claim/
+│   ├── aios-domain-property-manager/
+│   ├── aios-domain-cre-analysis/
+│   ├── aios-domain-cre-platform/
+│   └── sandbox/
+└── prod-runtime/               ← future stable deployment target
+
+━━━━━━━━━━━━━━━━━━━━
+HIGH-LEVEL ARCHITECTURE
+━━━━━━━━━━━━━━━━━━━━
+
+aios-core = reusable AI operating system foundation
+
+Domain repos depend on aios-core:
+
+- aios-domain-trading
+- aios-domain-va-claim
+- aios-domain-property-manager
+- aios-domain-cre-analysis
+- aios-domain-cre-platform
+- future domains
+
+Core must NEVER depend on domains.
+
+Domains may depend on core.
+
+━━━━━━━━━━━━━━━━━━━━
+AIOS-CORE REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━
+
+Build aios-core as an independent reusable Python package/library.
+
+It must support:
+
+pip install -e ../aios-core
+
+during development and later support:
+- pinned Git dependency
+- package versioning
+- reusable imports across all future domains
+
+aios-core must expose stable public interfaces for:
+
+1. workflow engine
+2. workflow step/result contracts
+3. validation framework
+4. prompt registry
+5. local LLM adapters
+6. document ingestion/chunking
+7. artifact generation/export
+8. SQLite/state/checkpoint management
+9. logging/audit trail
+10. config loading
+11. CLI utilities
+12. shared exceptions
+13. shared typing/contracts
+
+aios-core must NOT contain:
+- trading logic
+- VA claim logic
+- property manager logic
+- CRE underwriting logic
+- business-specific prompts
+- domain-specific assumptions
+- domain business rules
+
+━━━━━━━━━━━━━━━━━━━━
+TARGET AIOS-CORE STRUCTURE
+━━━━━━━━━━━━━━━━━━━━
+
+aios-core/
+├── pyproject.toml
+├── README.md
+├── MIGRATION.md
+├── ARCHITECTURE.md
+├── src/
+│   └── aios/
+│       ├── __init__.py
+│       ├── workflows/
+│       │   ├── __init__.py
+│       │   ├── runner.py
+│       │   ├── pipeline.py
+│       │   ├── step.py
+│       │   └── result.py
+│       ├── agents/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── ollama.py
+│       │   └── interfaces.py
+│       ├── validation/
+│       │   ├── __init__.py
+│       │   ├── engine.py
+│       │   ├── rules.py
+│       │   ├── severity.py
+│       │   └── exceptions.py
+│       ├── prompts/
+│       │   ├── __init__.py
+│       │   ├── registry.py
+│       │   ├── loader.py
+│       │   └── versioning.py
+│       ├── documents/
+│       │   ├── __init__.py
+│       │   ├── ingest.py
+│       │   ├── chunking.py
+│       │   ├── citations.py
+│       │   └── ocr.py
+│       ├── artifacts/
+│       │   ├── __init__.py
+│       │   ├── builder.py
+│       │   ├── exporters.py
+│       │   └── renderers.py
+│       ├── state/
+│       │   ├── __init__.py
+│       │   ├── sqlite_store.py
+│       │   ├── checkpoints.py
+│       │   └── run_state.py
+│       ├── logging/
+│       │   ├── __init__.py
+│       │   ├── audit.py
+│       │   ├── trace.py
+│       │   └── events.py
+│       ├── config/
+│       │   ├── __init__.py
+│       │   ├── loader.py
+│       │   └── settings.py
+│       ├── cli/
+│       │   ├── __init__.py
+│       │   └── base.py
+│       ├── utils/
+│       │   ├── __init__.py
+│       │   ├── io.py
+│       │   ├── text.py
+│       │   └── dates.py
+│       └── types/
+│           ├── __init__.py
+│           └── contracts.py
+└── tests/
+
+━━━━━━━━━━━━━━━━━━━━
+PHASED IMPLEMENTATION PLAN
+━━━━━━━━━━━━━━━━━━━━
+
+PHASE 1 — ANALYZE CURRENT SYSTEM
+
+Inspect the current production repo.
+
+Tasks:
+1. Identify reusable infrastructure.
+2. Identify domain-specific logic.
+3. Produce migration analysis.
+4. Produce dependency map.
+5. Produce migration sequencing plan.
+6. Identify launchctl/runtime dependencies.
+7. Identify risky refactor areas.
+8. Produce recommended extraction order.
+
+Do NOT modify production code during this phase.
+
+━━━━━━━━━━━━━━━━━━━━
+PHASE 2 — BUILD AIOS-CORE
+
+Create a reusable standalone library package.
+
+Requirements:
+- installable via pip install -e .
+- fully isolated from domains
+- clean public interfaces
+- tests/smoke tests
+- documentation
+- migration docs
+- minimal stable abstractions
+- no premature complexity
+
+━━━━━━━━━━━━━━━━━━━━
+PHASE 3 — CREATE TRADING DOMAIN
+
+Create:
+
+next-gen-dev/aios-domain-trading
+
+Requirements:
+- preserve current trading behavior
+- use imports from aios-core
+- support existing workflows
+- add smoke tests
+- separate domain logic cleanly
+- preserve operational parity
+
+Target structure:
+
+aios-domain-trading/
+├── pyproject.toml
+├── README.md
+├── src/
+│   └── trading_os/
+│       ├── workflows/
+│       ├── schemas/
+│       ├── services/
+│       ├── validators/
+│       ├── prompts/
+│       ├── artifacts/
+│       ├── reports/
+│       └── cli.py
+├── tests/
+├── data/
+└── launchd/
+
+━━━━━━━━━━━━━━━━━━━━
+PHASE 4 — SCAFFOLD FUTURE DOMAINS
+━━━━━━━━━━━━━━━━━━━━
+
+Create empty/scaffold repos for:
+- aios-domain-va-claim
+- aios-domain-property-manager
+- aios-domain-cre-analysis
+- aios-domain-cre-platform
+
+Do not fully implement yet.
+
+━━━━━━━━━━━━━━━━━━━━
+PHASE 5 — DEPLOYMENT ARCHITECTURE
+━━━━━━━━━━━━━━━━━━━━
+
+Design production runtime isolation.
+
+Target:
+
+prod-runtime/
+├── aios-core/
+├── aios-domain-trading/
+├── venv/
+├── logs/
+├── runtime/
+└── launchd/
+
+Rules:
+- launchctl must only use prod-runtime
+- development repos must never be directly used by launchctl
+- prod runtime must use stable versions only
+- support rollback/redeploy strategy
+
+━━━━━━━━━━━━━━━━━━━━
+PHASE 6 — PARALLEL AGENT STRATEGY
+━━━━━━━━━━━━━━━━━━━━
+
+Design repo/branch strategy supporting:
+- Claude Code architecture/review agents
+- Codex implementation agents
+- local Ollama/private processing agents
+
+Use branch conventions:
+- architect/*
+- codex/*
+- feature/*
+- experiments/*
+
+Design rules:
+- core changes require stricter review
+- domain repos can evolve faster
+- agents should avoid editing same files simultaneously
+- core APIs should remain stable
+
+━━━━━━━━━━━━━━━━━━━━
+TECHNICAL PRINCIPLES
+━━━━━━━━━━━━━━━━━━━━
+
+1. Deterministic workflows over random agent behavior
+2. Explicit validation between workflow stages
+3. Artifacts are first-class outputs
+4. Every major workflow should be testable
+5. Every domain should remain independently deployable
+6. Shared infrastructure should remain minimal and stable
+7. Preserve observability/logging
+8. Preserve auditability
+9. Support local-first/private AI workflows
+10. Avoid hidden side effects
+
+━━━━━━━━━━━━━━━━━━━━
+EXPECTED DELIVERABLES
+━━━━━━━━━━━━━━━━━━━━
+
+1. Migration analysis document
+2. Repo dependency diagram
+3. Refactor plan
+4. aios-core library
+5. trading domain migration
+6. smoke tests
+7. deployment/runtime strategy
+8. launchctl migration strategy
+9. future domain scaffolds
+10. architecture documentation
+11. README files
+12. MIGRATION.md
+13. ARCHITECTURE.md
+
+━━━━━━━━━━━━━━━━━━━━
+ACCEPTANCE CRITERIA
+━━━━━━━━━━━━━━━━━━━━
+
+1. Current production system remains untouched.
+2. aios-core installs independently.
+3. Domain repos can import aios-core successfully.
+4. Trading workflows still function after migration.
+5. launchctl production strategy remains safe.
+6. Core contains no domain-specific logic.
+7. Domain repos remain independently deployable.
+8. Architecture supports future domains cleanly.
+9. Parallel agent development is supported safely.
+10. Documentation clearly explains how to build future domains using aios-core.
+
+Final objective:
+Create a reusable AI Operating System platform that can become the foundation for multiple AI-powered businesses and autonomous workflow domains while maintaining operational stability and enabling parallel AI agent development.
