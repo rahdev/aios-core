@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EdgeTable",
+  "type": "object",
+  "required": [
+    "generated_at", "data_cutoff", "n_tagged_trades", "min_sample_threshold",
+    "tag_columns", "entries", "time_of_day", "compliance_trend",
+    "drawdown_trend", "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": { "type": "string" },
+    "data_cutoff": { "type": "string" },
+    "n_tagged_trades": { "type": "integer", "minimum": 0 },
+    "min_sample_threshold": { "type": "integer", "minimum": 1 },
+    "tag_columns": { "type": "array", "items": { "type": "string" } },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["key","tags","depth","n","expectancy","win_rate","std",
+                     "ci95_half_width","total_pnl","edge_signal","note"],
+        "properties": {
+          "key":            { "type": "string" },
+          "tags":           { "type": "object" },
+          "depth":          { "type": "integer", "minimum": 1, "maximum": 3 },
+          "n":              { "type": "integer", "minimum": 0 },
+          "expectancy":     { "type": "number" },
+          "win_rate":       { "type": "number" },
+          "std":            { "type": "number" },
+          "ci95_half_width":{ "type": "number" },
+          "total_pnl":      { "type": "number" },
+          "edge_signal": {
+            "type": "string",
+            "enum": ["POSITIVE_EDGE","NEGATIVE_EDGE","UNCERTAIN","NEUTRAL","INSUFFICIENT_DATA"]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "time_of_day": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bucket","n","expectancy","win_rate","total_pnl"],
+        "properties": {
+          "bucket":     { "type": "string" },
+          "n":          { "type": "integer" },
+          "expectancy": { "type": "number" },
+          "win_rate":   { "type": "number" },
+          "total_pnl":  { "type": "number" }
+        }
+      }
+    },
+    "compliance_trend": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date","total","violations","compliance_rate","net_pnl"],
+        "properties": {
+          "date":            { "type": "string" },
+          "total":           { "type": "integer" },
+          "violations":      { "type": "integer" },
+          "compliance_rate": { "type": "number" },
+          "net_pnl":         { "type": "number" }
+        }
+      }
+    },
+    "drawdown_trend": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date","max_drawdown","net_pnl"],
+        "properties": {
+          "date":         { "type": "string" },
+          "max_drawdown": { "type": "number" },
+          "net_pnl":      { "type": "number" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["n_entries_total","n_positive_edge","n_negative_edge","n_uncertain","n_insufficient"],
+      "properties": {
+        "n_entries_total":  { "type": "integer" },
+        "n_positive_edge":  { "type": "integer" },
+        "n_negative_edge":  { "type": "integer" },
+        "n_uncertain":      { "type": "integer" },
+        "n_insufficient":   { "type": "integer" }
+      }
+    }
+  }
+}

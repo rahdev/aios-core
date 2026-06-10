@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": ["generated_at", "files_processed", "bars_inserted", "bars_skipped", "dates"],
+  "properties": {
+    "generated_at": {"type": "string"},
+    "files_processed": {"type": "integer"},
+    "bars_inserted": {"type": "integer"},
+    "bars_skipped": {"type": "integer"},
+    "dates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "symbol", "inserted", "skipped"],
+        "properties": {
+          "date": {"type": "string"},
+          "symbol": {"type": "string"},
+          "inserted": {"type": "integer"},
+          "skipped": {"type": "integer"}
+        }
+      }
+    }
+  }
+}

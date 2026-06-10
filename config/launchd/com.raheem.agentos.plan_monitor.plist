@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Plan-Zone Alert Monitor — WF34
+  Fires at 6:30 AM local Pacific time on weekdays Mon–Fri.
+  Uses local time (not UTC) — DST handled automatically by macOS launchd.
+  The script runs its internal poll loop until 1:00 PM Pacific time, then exits cleanly.
+  launchd fires it once per trading day — no interval/KeepAlive needed.
+
+  caffeinate -i prevents the Mac from idle-sleeping during market hours so
+  time.sleep() is not paused mid-poll and zone alerts are never missed.
+
+  To install on Mac Mini:
+    cp config/launchd/com.raheem.agentos.plan_monitor.plist \
+       ~/Library/LaunchAgents/com.raheem.agentos.plan_monitor.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.plan_monitor.plist
+
+  To uninstall:
+    launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.plan_monitor.plist
+    rm ~/Library/LaunchAgents/com.raheem.agentos.plan_monitor.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.plan_monitor</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/rmac/agentos/core-agent-os/.venv/bin/python</string>
+        <string>/Users/rmac/agentos/core-agent-os/scripts/plan_monitor.py</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/rmac/agentos/core-agent-os</string>
+    <key>StandardOutPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/plan_monitor.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/plan_monitor.err</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/rmac/.nvm/versions/node/v22.19.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/rmac</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

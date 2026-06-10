@@ -1,0 +1,26 @@
+{
+  "_comment": "Copy relevant keys to .env — never commit actual values",
+  "required_env_vars": {
+    "SCHWAB_CLIENT_ID": "App key from developer.schwab.com (also called appKey)",
+    "SCHWAB_CLIENT_SECRET": "App secret from developer.schwab.com (also called secret)",
+    "SCHWAB_REFRESH_TOKEN": "Obtained by running: python scripts/schwab_auth.py",
+    "SCHWAB_ACCOUNT_NUMBER": "Your brokerage account number (used to locate accountHash)"
+  },
+  "setup_steps": [
+    "1. Go to developer.schwab.com and register a new app",
+    "2. Set the callback URL to: https://127.0.0.1",
+    "3. Copy App Key → SCHWAB_CLIENT_ID in .env",
+    "4. Copy App Secret → SCHWAB_CLIENT_SECRET in .env",
+    "5. Add your account number → SCHWAB_ACCOUNT_NUMBER in .env",
+    "6. Run: python scripts/schwab_auth.py",
+    "7. Follow the browser prompt, paste the redirect URL back",
+    "8. Copy the printed SCHWAB_REFRESH_TOKEN to .env",
+    "9. From this point, token refresh is automatic on every pipeline run"
+  ],
+  "notes": {
+    "refresh_token_ttl": "7 days of non-use — re-run schwab_auth.py if expired",
+    "access_token_ttl": "30 minutes — auto-refreshed by oauth_client.py",
+    "rate_limit": "~120 requests/minute",
+    "api_base_url": "https://api.schwabapi.com"
+  }
+}

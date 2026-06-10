@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Setup Detector — Real-Time Trade Alert Daemon
+  Fires at 6:25 AM local Pacific time on weekdays Mon–Fri.
+  Uses local time (not UTC) — DST handled automatically.
+  The script runs its internal poll loop until 13:05 PST, then exits cleanly.
+  launchd fires it once per trading day — no interval/KeepAlive needed.
+
+  caffeinate -i prevents the Mac from idle-sleeping during market hours so
+  time.sleep() is not paused mid-poll and setups are never missed.
+
+  NOT activated by default. To install:
+    Replace __VENV_PYTHON__ and __REPO_ROOT__ with actual paths, then:
+      cp config/launchd/com.raheem.agentos.setup_detector.plist.template \
+         ~/Library/LaunchAgents/com.raheem.agentos.setup_detector.plist
+      launchctl load ~/Library/LaunchAgents/com.raheem.agentos.setup_detector.plist
+
+  To uninstall:
+      launchctl unload ~/Library/LaunchAgents/com.raheem.agentos.setup_detector.plist
+      rm ~/Library/LaunchAgents/com.raheem.agentos.setup_detector.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.setup_detector</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>__VENV_PYTHON__</string>
+        <string>__REPO_ROOT__/scripts/setup_detector.py</string>
+        <string>--symbol</string>
+        <string>TSLA</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO_ROOT__</string>
+    <key>StandardOutPath</key>
+    <string>__REPO_ROOT__/artifacts/logs/setup_detector_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO_ROOT__/artifacts/logs/setup_detector_launchd.error.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/raheem/.nvm/versions/node/v22.19.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/raheem</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

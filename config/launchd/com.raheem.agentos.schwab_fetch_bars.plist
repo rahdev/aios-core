@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Schwab Bar Fetch — runs twice daily on weekdays
+  12:55 PM PT — fetches full regular session bars after market close (10-min gap before levels_eod)
+  6:10 AM PT — fetches premarket bars before levels_premarket fires at 6:15 AM PT
+
+  Fetches today's 1-min bars from Schwab API, saves to artifacts/market_data/,
+  then migrates to bars.db. Symbols auto-detected from intraday_fills table.
+
+  Timing chain:
+    6:10 AM PT  bar fetch (premarket bars)
+    6:15 AM PT  levels_premarket
+    6:20 AM PT  trade_plan_premarket
+    1:00 PM PT  bar fetch (full session bars)
+    1:05 PM PT  levels_eod
+    1:10 PM PT  trade_plan_eod
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.schwab_fetch_bars</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>-c</string>
+        <string>/Users/rmac/agentos/core-agent-os/.venv/bin/python /Users/rmac/agentos/core-agent-os/scripts/schwab_fetch_bars.py --date $(date +%Y-%m-%d) &amp;&amp; /Users/rmac/agentos/core-agent-os/.venv/bin/python /Users/rmac/agentos/core-agent-os/scripts/migrate_bars_to_sqlite.py</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <!-- 6:10 AM PT — premarket bars before levels_premarket at 6:15 AM -->
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <!-- 12:55 PM PT — full session bars before levels_eod at 1:05 PM (10-min gap) -->
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>12</integer>
+            <key>Minute</key><integer>55</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>12</integer>
+            <key>Minute</key><integer>55</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>12</integer>
+            <key>Minute</key><integer>55</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>12</integer>
+            <key>Minute</key><integer>55</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>12</integer>
+            <key>Minute</key><integer>55</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/rmac/agentos/core-agent-os</string>
+    <key>StandardOutPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/schwab_fetch_bars_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/schwab_fetch_bars_launchd.error.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/rmac/.nvm/versions/node/v22.19.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/rmac</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

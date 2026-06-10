@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Journal Backup — rsyncs data/ from Mac Mini to MacBook daily at 1:30 PM PST (Mon–Fri).
+  Runs on MacBook. Fires 15 minutes after the Mac Mini daily pipeline (1:15 PM).
+  Excludes bars.db — MacBook has no local MCP server and does not need it.
+
+  Installation (MacBook):
+    Replace __VENV_PYTHON__ and __REPO_ROOT__, then:
+      cp config/launchd/com.raheem.agentos.journal_backup.plist.template \
+         ~/Library/LaunchAgents/com.raheem.agentos.journal_backup.plist
+      launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.journal_backup.plist
+
+  Placeholders:
+    __VENV_PYTHON__   — MacBook venv Python (e.g. /Users/raheem/Documents/business/ai/agentos/core-agent-os/.venv/bin/python)
+    __REPO_ROOT__     — MacBook repo path (e.g. /Users/raheem/Documents/business/ai/agentos/core-agent-os)
+
+  Mac Mini connection configured via .env: MACMINI_USER, MACMINI_HOST, MACMINI_REPO
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.journal_backup</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__VENV_PYTHON__</string>
+        <string>__REPO_ROOT__/scripts/journal_backup.py</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO_ROOT__</string>
+    <key>StandardOutPath</key>
+    <string>__REPO_ROOT__/artifacts/logs/journal_backup_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO_ROOT__/artifacts/logs/journal_backup_launchd.error.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>__HOME__</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>ThrottleInterval</key>
+    <integer>0</integer>
+</dict>
+</plist>

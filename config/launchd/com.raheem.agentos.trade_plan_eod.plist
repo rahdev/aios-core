@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  AI Trade Plan Generation — EOD Run (WF32)
+  Fires at 4:10 PM ET (= 1:10 PM PT) on weekdays Mon–Fri, 5 min after levels_eod.
+  Reads levels + market_state_signals from bars.db, calls Claude Haiku API,
+  validates response, writes to trade_plans table, sends Telegram trade plan.
+
+  Depends on com.raheem.agentos.levels_eod having run at 1:05 PM PT.
+
+  Uses local time (not UTC) — DST handled automatically.
+
+  NOT activated by default. To install:
+    cp config/launchd/com.raheem.agentos.trade_plan_eod.plist \
+       ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_eod.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_eod.plist
+
+  To uninstall:
+    launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_eod.plist
+    rm ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_eod.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.trade_plan_eod</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/rmac/agentos/core-agent-os/.venv/bin/python</string>
+        <string>/Users/rmac/agentos/core-agent-os/scripts/generate_trade_plan.py</string>
+        <string>--mode</string>
+        <string>eod</string>
+        <string>--symbol</string>
+        <string>TSLA</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>13</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/rmac/agentos/core-agent-os</string>
+    <key>StandardOutPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/trade_plan_eod_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/trade_plan_eod_launchd.error.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/rmac/.nvm/versions/node/v22.19.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/rmac</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

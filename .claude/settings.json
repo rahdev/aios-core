@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(pytest*)",
+      "Bash(python -m pytest*)",
+      "Bash(python scripts/*)",
+      "Bash(source .venv/bin/activate*)"
+    ],
+    "additionalDirectories": [
+      "/Users/raheem/Documents/business/ai/agentos/core-agent-os/scripts",
+      "/Users/raheem/Documents/business/ai/agentos/core-agent-os/data/output/backups",
+      "/Users/raheem/Documents/business/ai/agentos/core-agent-os"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -qE 'git (add|commit)'; then git -C \"$CLAUDE_CWD\" restore .claude/settings.json 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

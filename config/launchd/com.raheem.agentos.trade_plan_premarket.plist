@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  AI Trade Plan Generation — Premarket Update (WF32)
+  Fires at 9:20 AM ET (= 6:20 AM PT) on weekdays Mon–Fri, 5 min after levels_premarket.
+  Reads premarket levels + signals from bars.db, calls Claude Haiku API,
+  generates updated plan incorporating premarket action, sends Telegram update.
+
+  Depends on com.raheem.agentos.levels_premarket having run at 6:15 AM PT.
+
+  Uses local time (not UTC) — DST handled automatically.
+
+  NOT activated by default. To install:
+    cp config/launchd/com.raheem.agentos.trade_plan_premarket.plist \
+       ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_premarket.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_premarket.plist
+
+  To uninstall:
+    launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_premarket.plist
+    rm ~/Library/LaunchAgents/com.raheem.agentos.trade_plan_premarket.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.trade_plan_premarket</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/rmac/agentos/core-agent-os/.venv/bin/python</string>
+        <string>/Users/rmac/agentos/core-agent-os/scripts/generate_trade_plan.py</string>
+        <string>--mode</string>
+        <string>premarket</string>
+        <string>--symbol</string>
+        <string>TSLA</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>20</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>20</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>20</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>20</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>20</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/rmac/agentos/core-agent-os</string>
+    <key>StandardOutPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/trade_plan_premarket_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/trade_plan_premarket_launchd.error.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/rmac/.nvm/versions/node/v22.19.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/rmac</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

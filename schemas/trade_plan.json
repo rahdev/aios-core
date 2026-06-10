@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trade_plan.json",
+  "title": "TradePlan",
+  "description": "WF32 — AI-generated daily trade plan validated before storage and Telegram delivery",
+  "type": "object",
+  "properties": {
+    "market_state": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One-sentence market state classification"
+    },
+    "market_state_detail": {
+      "type": "string",
+      "minLength": 1,
+      "description": "2-3 sentences: what happened + what to expect"
+    },
+    "prior_week_context_shift": {
+      "type": "string",
+      "minLength": 1,
+      "description": "How today differs from last week"
+    },
+    "setups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "string",
+            "enum": ["PRIMARY", "SECONDARY", "TERTIARY"]
+          },
+          "zone_low": {
+            "type": "number"
+          },
+          "zone_high": {
+            "type": "number"
+          },
+          "level_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "type": "string",
+            "enum": ["LONG", "SHORT"]
+          },
+          "setup_type": {
+            "type": "string",
+            "enum": ["trap", "breakout", "rejection"]
+          },
+          "entry_type": {
+            "type": "string",
+            "enum": ["Fade", "Pullback"]
+          },
+          "entry_trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stop": {
+            "type": "number"
+          },
+          "target_1": {
+            "type": "number"
+          },
+          "target_2": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": ["rank", "zone_low", "zone_high", "level_type", "direction", "setup_type", "entry_type", "entry_trigger", "stop", "target_1", "target_2"],
+        "additionalProperties": false
+      }
+    },
+    "no_trade_zone_low": {
+      "type": ["number", "null"]
+    },
+    "no_trade_zone_high": {
+      "type": ["number", "null"]
+    },
+    "no_trade_reason": {
+      "type": ["string", "null"]
+    },
+    "opening_scenarios": {
+      "type": "object",
+      "properties": {
+        "open_high": {
+          "type": "string",
+          "minLength": 1
+        },
+        "open_low": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gap_scenario": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["open_high", "open_low", "gap_scenario"],
+      "additionalProperties": false
+    },
+    "key_shift": {
+      "type": ["string", "null"],
+      "description": "What changed from prior plan — especially relevant for premarket mode"
+    }
+  },
+  "required": ["market_state", "market_state_detail", "prior_week_context_shift", "setups", "opening_scenarios"],
+  "additionalProperties": false
+}

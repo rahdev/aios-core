@@ -1,0 +1,73 @@
+# =========================
+# Python / Build Artifacts
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Virtual Environments
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Runtime Artifacts (DO NOT COMMIT)
+# =========================
+artifacts/
+artifacts/**
+artifacts/backtest/
+
+# Kill switch flag (runtime only)
+config/STOP_TRADING
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+*.env
+# Allow committed template (contains no secrets)
+!.env.template
+
+# =========================
+# OS / Editor Noise
+# =========================
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Claude Code machine-local settings (never commit)
+.claude/settings.local.json
+
+# =========================
+# Logs (if any added later)
+# =========================
+*.log
+logs/
+
+# Local trading data (never commit broker exports)
+data/
+
+# SQLite database (runtime artifact)
+data/bars.db
+
+# Packaging artifacts
+*.egg-info/
+dist/
+build/
+
+# Claude memory feedback files (managed by Claude agent memory system)
+memory/
+
+# MCP server config — machine-specific absolute paths; configure per machine
+.mcp.json

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd plist for telegram_bot.py (WF27)
+
+  Installation:
+    1. Copy to ~/Library/LaunchAgents/com.raheem.agentos.telegram_bot.plist
+    2. Replace __VENV_PYTHON__ with the full path to your venv Python, e.g.:
+         /Users/raheem/Documents/business/ai/agentos/core-agent-os/.venv/bin/python
+    3. Replace __REPO_ROOT__ with the full path to the repo, e.g.:
+         /Users/raheem/Documents/business/ai/agentos/core-agent-os
+    4. Ensure TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set in .env
+    5. Load: launchctl load ~/Library/LaunchAgents/com.raheem.agentos.telegram_bot.plist
+    6. Check: launchctl list | grep telegram_bot
+
+  To stop:  launchctl stop com.raheem.agentos.telegram_bot
+  To start: launchctl start com.raheem.agentos.telegram_bot
+  To unload: launchctl unload ~/Library/LaunchAgents/com.raheem.agentos.telegram_bot.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.telegram_bot</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__VENV_PYTHON__</string>
+        <string>__REPO_ROOT__/scripts/telegram_bot.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO_ROOT__</string>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/telegram_bot.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/telegram_bot.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+</dict>
+</plist>

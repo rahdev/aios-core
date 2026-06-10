@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Autonomous Scheduler — headless phase implementation daemon.
+  Reads the next pending phase from context/project_status.md and runs
+  run_phase.py with --auto-pr, implementing and opening the PR without
+  any MacBook involvement.
+
+  Default schedule: weekdays at 08:00 local time (before market open).
+  Adjust StartCalendarInterval Hour/Minute/Weekday to taste.
+
+  Kill switch: if config/STOP_TRADING exists, the scheduler aborts
+  immediately before starting any phase.
+
+  Installation (Mac Mini):
+    Replace __VENV_PYTHON__, __REPO_ROOT__, and __HOME__ with actual paths,
+    then:
+      cp config/launchd/com.raheem.agentos.autonomous_scheduler.plist.template \
+         ~/Library/LaunchAgents/com.raheem.agentos.autonomous_scheduler.plist
+      launchctl load ~/Library/LaunchAgents/com.raheem.agentos.autonomous_scheduler.plist
+
+  Placeholders:
+    __VENV_PYTHON__   — venv Python (e.g. /Users/raheem/.../core-agent-os/.venv/bin/python)
+    __REPO_ROOT__     — repo path  (e.g. /Users/raheem/Documents/.../core-agent-os)
+    __HOME__          — user home  (e.g. /Users/raheem)
+
+  To uninstall:
+      launchctl unload ~/Library/LaunchAgents/com.raheem.agentos.autonomous_scheduler.plist
+      rm ~/Library/LaunchAgents/com.raheem.agentos.autonomous_scheduler.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.autonomous_scheduler</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__VENV_PYTHON__</string>
+        <string>__REPO_ROOT__/scripts/run_autonomous_scheduler.py</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>8</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>8</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>8</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>8</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>8</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO_ROOT__</string>
+    <key>StandardOutPath</key>
+    <string>__REPO_ROOT__/artifacts/logs/autonomous_scheduler_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO_ROOT__/artifacts/logs/autonomous_scheduler_launchd.error.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/raheem/.nvm/versions/node/v22.19.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>__HOME__</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

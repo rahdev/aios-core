@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Level Detection Engine — Premarket Run
+  Fires at 9:15 AM ET (= 6:15 AM PT) on weekdays Mon–Fri, 15 min before open.
+  Reads premarket 1-min bars from bars.db (extended hours), updates
+  premarket_status on existing EOD levels, and sends Telegram update.
+
+  Depends on the levels_eod job having run the PRIOR trading day (4:05 PM ET).
+  EOD levels are persisted under the next trading date, so they are available
+  when this premarket job queries date.today() at 6:15 AM PT.
+
+  Uses local time (not UTC) — DST handled automatically.
+
+  NOT activated by default. To install:
+    cp config/launchd/com.raheem.agentos.levels_premarket.plist \
+       ~/Library/LaunchAgents/com.raheem.agentos.levels_premarket.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.levels_premarket.plist
+
+  To uninstall:
+    launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.raheem.agentos.levels_premarket.plist
+    rm ~/Library/LaunchAgents/com.raheem.agentos.levels_premarket.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.raheem.agentos.levels_premarket</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/rmac/agentos/core-agent-os/.venv/bin/python</string>
+        <string>/Users/rmac/agentos/core-agent-os/scripts/compute_levels.py</string>
+        <string>--mode</string>
+        <string>premarket</string>
+        <string>--symbol</string>
+        <string>TSLA</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>15</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>2</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>15</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>15</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>15</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>15</integer>
+        </dict>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/rmac/agentos/core-agent-os</string>
+    <key>StandardOutPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/levels_premarket_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/rmac/agentos/core-agent-os/artifacts/logs/levels_premarket_launchd.error.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/rmac/.nvm/versions/node/v22.19.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/rmac</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
