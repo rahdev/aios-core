@@ -10,17 +10,17 @@ Produces four files in <output-dir>/:
 
 Usage:
   python scripts/init_agent_jobs.py \\
-    --repo-name   aios-domain-va-claim \\
-    --repo-path   /Users/rmac/aios/next-gen-dev/aios-domain-va-claim \\
-    --github-repo rahdev/aios-domain-va-claim \\
-    --label-prefix com.rmac.va-claim \\
-    --log-dir-name va-claim-agent \\
-    --output-dir   /Users/rmac/aios/next-gen-dev/aios-domain-va-claim/scripts
+    --repo-name   aios-domain-example \\
+    --repo-path   /path/to/aios-domain-example \\
+    --github-repo owner/aios-domain-example \\
+    --label-prefix com.example.myagent \\
+    --log-dir-name myagent-logs \\
+    --output-dir   /path/to/aios-domain-example/scripts
 
 Optional:
   --run-hour     INT   Hour for implementation job (default: 2)
   --review-hour  INT   Hour for review job (default: 4)
-  --user-home    PATH  User home dir (default: /Users/rmac)
+  --user-home    PATH  User home dir (default: current user's home via Path.home())
   --max-turns    INT   Claude --max-turns for implementation (default: 50)
   --watchdog-sec INT   Kill Claude session after N seconds (default: 1800)
 """
@@ -197,7 +197,7 @@ def review_agent_sh(cfg: dict) -> str:
 
         log "Triggering Claude to act on review..."
 
-        claude --dangerously-skip-permissions --max-turns 15 --print "$(cat <<EOF
+        claude --dangerously-skip-permissions --max-turns 30 --print "$(cat <<EOF
         A Copilot review has been posted on PR #$pr_number in {cfg['repo_name']}. Here is everything you need:
 
         --- PR DIFF ---
@@ -291,16 +291,17 @@ def plist(cfg: dict, job: str, hour: int) -> str:
 
 
 def main() -> None:
+    default_home = str(Path.home())
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo-name",    required=True)
     parser.add_argument("--repo-path",    required=True)
-    parser.add_argument("--github-repo",  required=True, help="owner/repo e.g. rahdev/aios-domain-va-claim")
-    parser.add_argument("--label-prefix", required=True, help="e.g. com.rmac.va-claim")
-    parser.add_argument("--log-dir-name", required=True, help="e.g. va-claim-agent")
+    parser.add_argument("--github-repo",  required=True, help="owner/repo e.g. myorg/aios-domain-example")
+    parser.add_argument("--label-prefix", required=True, help="e.g. com.example.myagent")
+    parser.add_argument("--log-dir-name", required=True, help="e.g. myagent-logs")
     parser.add_argument("--output-dir",   required=True)
     parser.add_argument("--run-hour",     type=int, default=2)
     parser.add_argument("--review-hour",  type=int, default=4)
-    parser.add_argument("--user-home",    default="/Users/rmac")
+    parser.add_argument("--user-home",    default=default_home, help=f"User home dir (default: {default_home})")
     parser.add_argument("--max-turns",    type=int, default=50)
     parser.add_argument("--watchdog-sec", type=int, default=1800)
     args = parser.parse_args()
@@ -310,10 +311,10 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     files = {
-        "run-agent.sh":                                    (run_agent_sh(cfg), 0o755),
-        "review-agent.sh":                                 (review_agent_sh(cfg), 0o755),
-        f"{args.label_prefix}.agent.run.plist":            (plist(cfg, "run", args.run_hour), 0o644),
-        f"{args.label_prefix}.agent.review.plist":         (plist(cfg, "review", args.review_hour), 0o644),
+        "run-agent.sh":                             (run_agent_sh(cfg), 0o755),
+        "review-agent.sh":                          (review_agent_sh(cfg), 0o755),
+        f"{args.label_prefix}.agent.run.plist":     (plist(cfg, "run", args.run_hour), 0o644),
+        f"{args.label_prefix}.agent.review.plist":  (plist(cfg, "review", args.review_hour), 0o644),
     }
 
     for name, (content, mode) in files.items():

@@ -13,13 +13,14 @@ The workflow:
 
 Usage:
   python scripts/init_ci.py \\
-    --repo-name   aios-domain-va-claim \\
-    --github-repo rahdev/aios-domain-va-claim \\
-    --output-dir  /Users/rmac/aios/next-gen-dev/aios-domain-va-claim/.github/workflows
+    --repo-name   aios-domain-example \\
+    --github-repo owner/aios-domain-example \\
+    --aios-core-repo owner/aios-core \\
+    --output-dir  /path/to/aios-domain-example/.github/workflows
 
 Optional:
   --python-version  STR   Python version for CI (default: 3.11)
-  --aios-core-repo  STR   GitHub repo for aios-core (default: rahdev/aios-core)
+  --aios-core-repo  STR   GitHub repo for aios-core (required — no default)
   --extra-imports   STR   Comma-separated additional banned import patterns
 """
 
@@ -87,10 +88,10 @@ def ci_yml(cfg: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo-name",       required=True)
-    parser.add_argument("--github-repo",     required=True, help="owner/repo e.g. rahdev/aios-domain-va-claim")
+    parser.add_argument("--github-repo",     required=True, help="owner/repo e.g. myorg/aios-domain-example")
+    parser.add_argument("--aios-core-repo",  required=True, help="owner/repo for aios-core e.g. myorg/aios-core")
     parser.add_argument("--output-dir",      required=True)
     parser.add_argument("--python-version",  default="3.11")
-    parser.add_argument("--aios-core-repo",  default="rahdev/aios-core")
     parser.add_argument("--extra-imports",   default="", help="Comma-separated extra banned import names")
     args = parser.parse_args()
 

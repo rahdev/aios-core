@@ -1,7 +1,7 @@
 # MIGRATION.md — Phase 1 Analysis
 
 Generated: 2026-06-09  
-Source: `/Users/rmac/aios/aios-core` (production reference, read-only)
+Source: `<original-repo-root>/aios-core` (production reference, read-only)
 
 ---
 
@@ -145,8 +145,8 @@ launchctl jobs must still point to original repo scripts.
 ## 7. launchctl dependency map
 
 All active launchd plists reference scripts in the original repo path:
-- `/Users/rmac/aios/aios-core/scripts/setup_detector.py`
-- `/Users/rmac/aios/aios-core/scripts/run_daily_pipeline.py`
+- `<original-repo-root>/aios-core/scripts/setup_detector.py`
+- `<original-repo-root>/aios-core/scripts/run_daily_pipeline.py`
 - etc.
 
 **Production launchctl is safe**: it uses absolute paths to the original repo.
