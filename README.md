@@ -42,14 +42,12 @@ pytest -v
 
 ## What this is NOT
 
-- Not a trading system
-- Not a broker integration
-- Not a VA claim processor
-- Not a CRE underwriter
+- Not a domain application
+- Not a business-logic layer
+- Not an integration with any external service
 
-Those are domain repos that depend on this library.
+Those belong in domain repos that depend on this library.
 See `ARCHITECTURE.md` for the full layer map.
-See `MIGRATION.md` for the extraction analysis from the production system.
 
 ## Key principles
 
