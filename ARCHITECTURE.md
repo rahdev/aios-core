@@ -3,7 +3,7 @@
 ## Purpose
 
 `aios-core` is a reusable AI Operating System foundation.
-It provides the infrastructure that every domain (trading, VA claims, CRE, etc.) needs
+It provides the infrastructure that every domain needs
 without containing any domain-specific logic.
 
 ---
@@ -74,12 +74,10 @@ aios-core/src/aios/
 
 | Category | Examples |
 |---|---|
-| Trading logic | FIFO engine, VWAP, setup_detector, fills, bar data |
-| VA claim logic | Rating tables, CFR references, claim types |
-| CRE logic | Cap rates, NOI, underwriting models |
-| Broker integrations | Schwab, TOS, any broker API |
-| Domain ORM models | Bar, Trade, Fill, Level — these live in domain repos |
-| Domain schemas | schwab_transactions.json, trade_plan.json — domain repos |
+| Domain business logic | Rules, calculations, classifications specific to any domain |
+| Domain integrations | Third-party APIs, brokers, external services |
+| Domain ORM models | Domain-specific tables — these live in domain repos |
+| Domain schemas | Domain-specific JSON schemas — live in domain repos |
 | Heavy ML/data deps | pandas, openpyxl, numpy as hard dependencies |
 
 ---

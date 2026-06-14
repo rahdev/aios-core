@@ -5,10 +5,10 @@ Usage:
     from aios.workflows.runner import WorkflowRunner
 
     runner = WorkflowRunner(
-        domain="trading",
-        input_schema_path=Path("schemas/market_snapshot.schema.json"),
+        domain="my_domain",
+        input_schema_path=Path("schemas/input.schema.json"),
         output_schema_path=Path("schemas/gate_decision.schema.json"),
-        kill_switch_path=Path("config/STOP_TRADING"),
+        kill_switch_path=Path("config/STOP"),
     )
     result = runner.run(input_data, my_ai_function)
 """

@@ -10,7 +10,7 @@ class AuditLogger:
     """
     Append-only audit logger.
 
-    Domain-agnostic: pass any domain name (e.g. "trading", "va_claim", "cre").
+    Domain-agnostic: pass any domain name (e.g. "my_domain", "my_pipeline").
     Each run gets its own timestamped directory under artifacts/<domain>/<run_date>/.
     """
 
